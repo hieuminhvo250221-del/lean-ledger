@@ -72,6 +72,6 @@ theorem requiredOpening_le_iff (opening : Int) (entries : List Int) :
   | nil => simp [requiredOpening, PrefixSafe]
   | cons entry rest ih =>
       rw [requiredOpening, max_le_iff, prefixSafe_cons, ← ih (opening + entry)]
-      rw [sub_le_iff_le_add, add_comm opening entry]
+      omega
 
 end LeanLedger
