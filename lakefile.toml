@@ -1,4 +1,4 @@
-name = "lean-ledger"
+name = "lean_ledger"
 version = "0.1.0"
 defaultTargets = ["LeanLedger", "LeanLedgerTest"]
 

@@ -1,5 +1,5 @@
 import Mathlib.Algebra.BigOperators.Group.List.Basic
-import Mathlib.Data.Int.Basic
+import Mathlib.Algebra.Order.Group.Int
 
 /-!
 # Replay of signed balance changes
@@ -59,5 +59,19 @@ theorem replay_append (opening : Int) (first second : List Int) :
       by_cases h : 0 ≤ opening
       · simpa [replay, h] using ih (opening := opening + entry)
       · simp [replay, h]
+
+/-- The least opening balance that allows the whole stream to be replayed. -/
+def requiredOpening : List Int → Int
+  | [] => 0
+  | entry :: rest => max 0 (requiredOpening rest - entry)
+
+/-- The computed minimum characterizes every safe opening balance. -/
+theorem requiredOpening_le_iff (opening : Int) (entries : List Int) :
+    requiredOpening entries ≤ opening ↔ PrefixSafe opening entries := by
+  induction entries generalizing opening with
+  | nil => simp [requiredOpening, PrefixSafe]
+  | cons entry rest ih =>
+      rw [requiredOpening, max_le_iff, prefixSafe_cons, ← ih (opening + entry)]
+      rw [sub_le_iff_le_add, add_comm opening entry]
 
 end LeanLedger

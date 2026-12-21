@@ -11,6 +11,7 @@ would make the closing balance positive.
 | --- | --- |
 | `replay_eq_some_iff` | Success is equivalent to a nonnegative balance at every prefix. On success, the final balance equals the opening balance plus the sum of all changes. |
 | `replay_append` | Replaying a concatenated stream agrees with replaying consecutive batches. Failure in the first batch prevents replay of the second. |
+| `requiredOpening_le_iff` | The backwards calculation gives the exact minimum opening balance that keeps every prefix nonnegative. |
 
 [Replay.lean](LeanLedger/Replay.lean) defines the executable algorithm and
 the independent specification over list prefixes. The proof splits prefix
@@ -26,7 +27,7 @@ batching and a positive final sum reached via an invalid prefix.
 Install [Elan](https://github.com/leanprover/elan), then run from the repository root.
 
 ```sh
-lake exe cache get Mathlib.Algebra.BigOperators.Group.List.Basic Mathlib.Data.Int.Basic
+lake exe cache get Mathlib.Algebra.BigOperators.Group.List.Basic Mathlib.Algebra.Order.Group.Int
 lake build
 ```
 

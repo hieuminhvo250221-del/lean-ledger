@@ -111,6 +111,6 @@
       "configFile": "lakefile.toml"
     }
   ],
-  "name": "lean-ledger",
+  "name": "lean_ledger",
   "lakeDir": ".lake"
 }
